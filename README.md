@@ -16,6 +16,11 @@ Or scan this with the phone:
 
 The APK is signed with a debug key, so Play Protect may warn about an unknown developer.
 
+**Battery savers:** on Samsung, Xiaomi, Huawei, OnePlus and similar phones the battery saver may delay or
+drop the reminders. If you rely on them, set the app's battery use to "Unrestricted" (or "No restrictions")
+in Settings > Apps > 40C3 agenda > Battery, and try "Test reminder" on the Reminders screen with the app
+closed. Only tested on a Pixel and the emulator.
+
 ## What it does
 
 - All sessions per day, with search and filters for room, track and language.
