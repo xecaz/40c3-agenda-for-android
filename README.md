@@ -10,6 +10,10 @@ Unofficial. Not made by or affiliated with the CCC. Written in a hotel room on D
 Download [`c3agenda.apk`](c3agenda.apk) on your phone and open it. Android will ask you to allow installing
 from that source. Needs Android 8.0 or newer.
 
+Or scan this with the phone:
+
+<img src="qr-download.png" alt="QR code with the download link for c3agenda.apk" width="260">
+
 The APK is signed with a debug key, so Play Protect may warn about an unknown developer.
 
 ## What it does
