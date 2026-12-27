@@ -5,6 +5,8 @@ browse the Fahrplan, star sessions, and get a notification before each starred s
 
 Unofficial. Not made by or affiliated with the CCC. Written in a hotel room on Day 0; expect rough edges.
 
+<img src="screenshot.png" alt="The schedule for Day 1 in the app, with two sessions starred" width="300">
+
 ## Install
 
 Download [`c3agenda.apk`](c3agenda.apk) on your phone and open it. Android will ask you to allow installing
