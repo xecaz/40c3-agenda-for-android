@@ -51,14 +51,15 @@ public class MainActivity extends Activity {
 
     private Store st;
     private String view = "all", q = "", fr = "", fk = "", fl = "";
-    private int day = 0;
+    private int day = 0, seenDay = 0;
     private final Set<String> open = new HashSet<>();
     private final List<Object> rows = new ArrayList<>();
     private final Handler h = new Handler(Looper.getMainLooper());
     private boolean wiring, updating, asked;
 
     private int cBg, cInk, cDim, cLine, cSoft, cHot, cHott, cBlack;
-    private TextView next, status, ver, msg, allow;
+    private TextView next, nextMap, status, ver, msg, allow;
+    private String nextRoom;
     private final TextView[] days = new TextView[4], nav = new TextView[3];
     private LinearLayout tools;
     private EditText search;
@@ -131,7 +132,8 @@ public class MainActivity extends Activity {
         cHott = getColor(R.color.hott);
         cBlack = getColor(R.color.black);
         view = st.sp.getString("view", "all");
-        day = st.sp.getInt("day", 0);
+        // Every start opens on the current Congress day (0 = follow the clock), not on the day picked last time.
+        day = 0;
         fr = st.sp.getString("fr", "");
         fk = st.sp.getString("fk", "");
         fl = st.sp.getString("fl", "");
@@ -148,12 +150,24 @@ public class MainActivity extends Activity {
         title.setTypeface(DISPLAY);
         title.setPadding(dp(16), dp(12), dp(16), 0);
         head.addView(title);
+        LinearLayout nr = new LinearLayout(this);
+        nr.setGravity(Gravity.CENTER_VERTICAL);
         next = text("", 15, cBlack);
         next.setTypeface(MEDIUM);
-        next.setPadding(dp(16), dp(2), dp(16), dp(12));
+        next.setPadding(dp(16), dp(2), dp(8), dp(12));
         next.setMaxLines(2);
         next.setEllipsize(TextUtils.TruncateAt.END);
-        head.addView(next);
+        nr.addView(next, weight());
+        nextMap = text("Map ›", 15, cBlack);
+        nextMap.setTypeface(Typeface.DEFAULT_BOLD);
+        nextMap.setGravity(Gravity.CENTER);
+        nextMap.setMinHeight(dp(48));
+        nextMap.setPadding(dp(12), 0, dp(16), dp(10));
+        nextMap.setOnClickListener(v -> {
+            if (nextRoom != null) web(Store.mapUrl(nextRoom));
+        });
+        nr.addView(nextMap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        head.addView(nr, wide());
         View bar = new View(this);
         bar.setBackgroundColor(cBlack);
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3));
@@ -325,6 +339,14 @@ public class MainActivity extends Activity {
         return p;
     }
 
+    /** Opens a page outside the app: the browser, or for the map the c3nav app when it is installed. */
+    private void web(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception ignored) {
+        }
+    }
+
     private void notifSettings() {
         startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
     }
@@ -452,6 +474,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Back in front on a later Congress day than when it was last looked at: show that day.
+        int nd = nowDay();
+        if (seenDay != 0 && nd != seenDay) day = 0;
+        seenDay = nd;
         h.removeCallbacks(tick);
         tick.run();
         long now = System.currentTimeMillis();
@@ -547,6 +573,11 @@ public class MainActivity extends Activity {
             next.setText("Next: " + nx.t + ", " + nx.r + ", " + (m < 90 ? "in " + m + " min" : Store.DN[Math.max(0, Math.min(4, nx.d))] + " at " + Store.hm(nx.S)));
         } else if (cur != null) next.setText("Now: " + cur.t + ", " + cur.r);
         else next.setText(st.ev.isEmpty() ? "The schedule could not load." : P.isEmpty() ? "Star a session to build your agenda" : "No more starred sessions");
+        // The map button goes with the session named on this line.
+        Ev shown = nx != null ? nx : cur;
+        nextRoom = shown == null ? null : shown.r;
+        nextMap.setVisibility(shown == null ? View.GONE : View.VISIBLE);
+        if (shown != null) nextMap.setContentDescription("Show " + shown.r + " on the venue map");
 
         rows.clear();
         if (view.equals("all")) {
@@ -608,8 +639,8 @@ public class MainActivity extends Activity {
     }
 
     private static final class Card {
-        TextView time, small, title, meta, clash, more, link, star;
-        LinearLayout mid;
+        TextView time, small, title, meta, clash, more, map, link, star;
+        LinearLayout mid, links;
     }
 
     private final class Rows extends BaseAdapter {
@@ -677,14 +708,20 @@ public class MainActivity extends Activity {
                 c.clash.setTypeface(MEDIUM);
                 c.more = text("", 15, cInk);
                 c.more.setPadding(0, dp(8), 0, 0);
+                c.map = text("Show on map", 15, cHott);
+                c.map.setTypeface(MEDIUM);
+                c.map.setPadding(0, dp(14), dp(24), dp(14));
                 c.link = text("Full details", 15, cHott);
                 c.link.setTypeface(MEDIUM);
-                c.link.setPadding(0, dp(10), dp(16), dp(10));
+                c.link.setPadding(0, dp(14), dp(16), dp(14));
+                c.links = new LinearLayout(MainActivity.this);
+                c.links.addView(c.map, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                c.links.addView(c.link, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 c.mid.addView(c.title);
                 c.mid.addView(c.meta);
                 c.mid.addView(c.clash);
                 c.mid.addView(c.more);
-                c.mid.addView(c.link, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                c.mid.addView(c.links, wide());
                 row.addView(c.mid, weight());
                 c.star = text("", 28, cDim);
                 c.star.setGravity(Gravity.CENTER);
@@ -704,14 +741,19 @@ public class MainActivity extends Activity {
             SpannableStringBuilder m = new SpannableStringBuilder(e.r);
             m.setSpan(new StyleSpan(Typeface.BOLD), 0, m.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             m.setSpan(new ForegroundColorSpan(cInk), 0, m.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            String loc = Store.LOC.get(e.r);
+            String loc = Store.place(e.r);
             m.append((loc != null ? " (" + loc + ")" : "") + " · " + e.k + (e.l.isEmpty() ? "" : " · " + e.l) + (e.rec ? "" : " · not recorded"));
             c.meta.setText(m);
             c.clash.setVisibility(r.clash != null ? View.VISIBLE : View.GONE);
             if (r.clash != null) c.clash.setText("Overlaps with " + r.clash.t);
             c.more.setVisibility(isOpen ? View.VISIBLE : View.GONE);
             final boolean web = e.u != null && e.u.startsWith("https://");
-            c.link.setVisibility(isOpen && web ? View.VISIBLE : View.GONE);
+            c.links.setVisibility(isOpen ? View.VISIBLE : View.GONE);
+            c.link.setVisibility(web ? View.VISIBLE : View.GONE);
+            // A room the map does not know still gets a link, to the map's start page.
+            c.map.setText(Store.onMap(e.r) ? "Show on map" : "Venue map");
+            c.map.setContentDescription(Store.onMap(e.r) ? "Show " + e.r + " on the venue map" : "Open the venue map");
+            c.map.setOnClickListener(x -> web(Store.mapUrl(e.r)));
             if (isOpen) {
                 SpannableStringBuilder d = new SpannableStringBuilder();
                 if (!e.p.isEmpty()) {
@@ -723,12 +765,7 @@ public class MainActivity extends Activity {
                 d.append("Until " + Store.hm(e.E) + (e.src == 2 ? " · time as of 23 Dec" : ""));
                 c.more.setText(d);
             }
-            c.link.setOnClickListener(x -> {
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(e.u)));
-                } catch (Exception ignored) {
-                }
-            });
+            c.link.setOnClickListener(x -> web(e.u));
             c.star.setText(star ? "★" : "☆");
             c.star.setTextColor(star ? cHot : cDim);
             c.star.setContentDescription((star ? "Remove star from " : "Star ") + e.t);

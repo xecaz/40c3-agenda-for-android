@@ -7,8 +7,8 @@ JDK="${JAVA_HOME:-/opt/android-studio/jbr}"; export PATH="$JDK/bin:$PATH"
 rm -rf build; mkdir -p build/gen build/cls build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -A assets --java build/gen -o build/base.apk build/res.zip \
-  --min-sdk-version 26 --target-sdk-version 34 --version-code "${VC:-1}" --version-name "${VN:-1.0}"
-SRC=src; OUT=c3agenda.apk
+  --min-sdk-version 26 --target-sdk-version 34 --version-code "${VC:-9}" --version-name "${VN:-1.8}"
+SRC=src; OUT="${OUT:-c3agenda.apk}"
 if [ "${PERSONAL:-0}" = 1 ]; then
   # The owner's copy: the same app with the stars from local/Picks.java (not in the repository).
   cp -r src build/src; SRC=build/src; OUT=local/c3agenda-personal.apk

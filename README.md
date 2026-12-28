@@ -32,10 +32,15 @@ closed. Only tested on a Pixel and the emulator.
 - Fetches the official Fahrplan from `api.events.ccc.de` when opened and every two hours in the background.
   If a starred session moved, the reminder moves with it and you get a notification. The background check
   stops after the Congress ends.
+- "Show on map" on every session, on the "Next" line and in the reminder: opens the room on
+  [c3nav](https://40c3.c3nav.de/), the venue map, in the browser or in the c3nav app. Each room also shows its
+  hall and floor. The room list is built in (`assets/rooms.json`, made by `tools/rooms.py` on 28 December);
+  a room that is not in it opens the map's start page.
+- Opens on the current Congress day.
 - Works offline with the schedule built in at build time (506 sessions, 26 December) until the first update.
 
 No accounts, no analytics, no ads. The only network requests are the schedule downloads from
-`api.events.ccc.de` and `fahrplan.events.ccc.de`. Stars stay on the phone.
+`api.events.ccc.de` and `fahrplan.events.ccc.de`; the map opens outside the app. Stars stay on the phone.
 
 ## Permissions
 
@@ -52,7 +57,7 @@ No accounts, no analytics, no ads. The only network requests are the schedule do
 Plain Java, no Gradle, no libraries. Needs the Android SDK (build-tools 36.0.0, platform android-35) and a
 JDK 17 or newer:
 
-    ANDROID_HOME=~/Android/Sdk JAVA_HOME=/path/to/jdk VC=8 VN=1.7 ./build.sh
+    ANDROID_HOME=~/Android/Sdk JAVA_HOME=/path/to/jdk VC=10 VN=1.9 ./build.sh
 
 This writes `c3agenda.apk`, signed with your own `~/.android/debug.keystore`. A build signed with another key
 does not install over this repository's APK; uninstall first.

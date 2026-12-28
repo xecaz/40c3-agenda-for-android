@@ -1,0 +1,282 @@
+{
+"AAA Audio-Area-Auditorium":[
+"audio-area",
+"Hall B4 Ground Floor, Level 0"
+],
+"Alles wird gut (Ausstellungsfläche)":[
+"knoe",
+"Hall A1, Level 0"
+],
+"Anoxinon Roundtable":[
+"anoxinon",
+"Hall A1, Level 0"
+],
+"B&B Speakers’ Corner":[
+"a:2859",
+"Hall A1, Level 0"
+],
+"B&B Workshop Room 1":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"B&B Workshop Room 1 + 2":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"B&B Workshop Room 2":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"B4/1_Workshop Space 1":[
+"a:1034",
+"Corridor Foyer East/B4 Upper Level, Level 1"
+],
+"B4/1_Workshop Space 2":[
+"a:1033",
+"Corridor Foyer East/B4 Upper Level, Level 1"
+],
+"B4/1_Workshop Space 2_round table":[
+"a:1032",
+"Corridor Foyer East/B4 Upper Level, Level 1"
+],
+"CDC Circle":[
+"cdc",
+"Hall A1, Level 0"
+],
+"CDC Square":[
+"cdc",
+"Hall A1, Level 0"
+],
+"Cannabis Assembly":[
+"cannabis-assembly",
+"Hall B3 Upper Floor, Level 1"
+],
+"ChaosMentors Assembly Space":[
+"chaosmentors",
+"Hall B1 Upper Floor, Level 1"
+],
+"Chill Floor":[
+"34-chill-floor",
+"Foyer East Upper Floor, Level 1"
+],
+"Construction Site":[
+"basel",
+"Hall B2 Upper Floor, Level 1"
+],
+"DIDay c-tage":[
+"beat",
+"Hall A1, Level 0"
+],
+"DIDay table":[
+"diday",
+"Hall A1, Level 0"
+],
+"Digital Freedom Room":[
+"rdf",
+"Hall A1, Level 0"
+],
+"Einhorn":[
+"kidspace-einhorn",
+"Hall B1 Ground Floor, Level 0"
+],
+"Elefant":[
+"elefant",
+"Hall B1 Ground Floor, Level 0"
+],
+"Fediverse Table":[
+"fediverse",
+"Hall A1, Level 0"
+],
+"Fediverse c-tage":[
+"beat",
+"Hall A1, Level 0"
+],
+"Hackertours":[
+"hackertours",
+"Central Entrance Ground Floor, Level 0"
+],
+"Hardware Hacking Area -- Kitteh":[
+"hardwarehackingarea",
+"Hall B2 Ground Floor, Level 0"
+],
+"Hardware Hacking Area -- Mammoth":[
+"hardwarehackingarea",
+"Hall B2 Ground Floor, Level 0"
+],
+"Hardware Hacking Area -- Otter":[
+"hardwarehackingarea",
+"Hall B2 Ground Floor, Level 0"
+],
+"Hexenhaus":[
+"a:2893",
+"Corridor B1/B2 Ground Floor, Level 0"
+],
+"House of Tea workshop space":[
+"hot-ws",
+"Hall B3 Upper Floor, Level 1"
+],
+"INTERSECT":[
+"intersect",
+"Hall A1, Level 0"
+],
+"Jam-Table Confusion":[
+"audio-area",
+"Hall B4 Ground Floor, Level 0"
+],
+"KliMathematik Augsburg space":[
+"klimatheaux",
+"Hall A1, Level 0"
+],
+"Maus":[
+"maus",
+"Hall B1 Ground Floor, Level 0"
+],
+"Milliways Dome":[
+"milliways",
+"Hall A1, Level 0"
+],
+"NapLab":[
+"naplab",
+"Hall B3 Upper Floor, Level 1"
+],
+"Open Source Floor":[
+"c3lounge",
+"Hall A2, Level 0"
+],
+"Quantum Computing":[
+"sons-quantum-computing",
+"Hall B1 Ground Floor, Level 0"
+],
+"Reticulum Network Stack":[
+"reticulum",
+"Hall A1, Level 0"
+],
+"Sendezentrum Bühne":[
+"sendezentrum-stage",
+"Corridor B3/B4 Upper Floor, Level 1"
+],
+"Sendezentrum Podcast-Tisch":[
+"sendezentrum",
+"Hall B3 Upper Floor, Level 1"
+],
+"Sendezentrum Workshop-Tisch":[
+"sendezentrum",
+"Hall B3 Upper Floor, Level 1"
+],
+"Sign Language Assembly":[
+"sign-language-assembly",
+"Hall B3 Upper Floor, Level 1"
+],
+"SoS Lecture A1.b":[
+"sos-a1-b",
+"Hall A1, Level 0"
+],
+"SoS Petersburg":[
+"st-petersburg",
+"Level 2"
+],
+"SoS Prag":[
+"prag",
+"Level 2"
+],
+"SoS Shanghai":[
+"shanghai",
+"Level 2"
+],
+"SoS Workshop A1.a":[
+"sos-a1-a",
+"Hall A1, Level 0"
+],
+"Sofaecke in Chaoszone":[
+"klimatheaux",
+"Hall A1, Level 0"
+],
+"Speakers’ Corner":[
+"a:2859",
+"Hall A1, Level 0"
+],
+"Späti x Komona":[
+"komona-spaeti-sessions",
+"Hall B3 Ground Floor, Level 0"
+],
+"Synth Space":[
+"c3lounge",
+"Hall A2, Level 0"
+],
+"Technology For Revolution":[
+"tech4rev",
+"Hall B3 Ground Floor, Level 0"
+],
+"Textile Hacking Assembly":[
+"textilehacking",
+"Hall B1 Ground Floor, Level 0"
+],
+"Vegan Chaos Assembly":[
+"vegan-chaos",
+"Hall B4 Ground Floor, Level 0"
+],
+"Wikipaka-Workshopraum":[
+"wikipaka-workshop",
+"Corridor B1/B2 Upper Floor, Level 1"
+],
+"Workshop Room 1":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"Workshop Room 1 + 2":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"Workshop Room 2":[
+"workshop-bits-baume",
+"Hall A1, Level 0"
+],
+"Workshopbereich CMS (Chaos macht Schule) \tOrt: Bereich B1/2 Seitenschiff Nord":[
+"cms",
+"Corridor B1/B2 Ground Floor, Level 0"
+],
+"Zitteraal":[
+"zitteraal",
+"Hall B1 Ground Floor, Level 0"
+],
+"access":[
+"access",
+"Hall A4, Level 0"
+],
+"c-base workshops":[
+"cbase",
+"Hall A1, Level 0"
+],
+"c-tage":[
+"beat",
+"Hall A1, Level 0"
+],
+"c3lounge":[
+"c3lounge",
+"Hall A2, Level 0"
+],
+"distribute":[
+"distribute",
+"Hall B7, Level 0"
+],
+"fork":[
+"fork",
+"Hall B7, Level 0"
+],
+"inspect":[
+"inspect",
+"Hall B4 Upper Floor, Level 1"
+],
+"komonin":[
+"a:2894",
+"Corridor B3/B4 Ground Floor, Level 0"
+],
+"modify":[
+"modify",
+"Chicago, Level 3"
+],
+"only_speaker_under_27(age)":[
+"chaos-etzt-sessopms",
+"Hall B1 Ground Floor, Level 0"
+]
+}

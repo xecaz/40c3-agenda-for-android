@@ -76,6 +76,11 @@ final class Alarms {
     }
 
     static void post(Context c, int nid, String title, String text, long when) {
+        post(c, nid, title, text, when, null);
+    }
+
+    /** With a room: the notification gets a "Show on map" button for it. */
+    static void post(Context c, int nid, String title, String text, long when, String room) {
         channel(c);
         PendingIntent open = PendingIntent.getActivity(c, 0,
                 new Intent(c, MainActivity.class).putExtra("view", "mine").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -91,6 +96,11 @@ final class Alarms {
                 .setContentIntent(open)
                 .setAutoCancel(true);
         if (when > 0) b.setWhen(when).setShowWhen(true);
+        if (room != null) {
+            PendingIntent map = PendingIntent.getActivity(c, 0, new Intent(Intent.ACTION_VIEW, Uri.parse(Store.mapUrl(room))),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            b.addAction(new Notification.Action.Builder(null, Store.onMap(room) ? "Show on map" : "Venue map", map).build());
+        }
         try {
             c.getSystemService(NotificationManager.class).notify(nid, b.build());
         } catch (SecurityException ignored) {
@@ -103,7 +113,7 @@ final class Alarms {
         long m = (long) Math.ceil((e.S - now) / 60000.0);
         String text = Store.where(e) + " at " + Store.hm(e.S) + (m > 0 ? ", in " + m + " min" : ", starting now")
                 + ". Until " + Store.hm(e.E) + ".";
-        post(c, e.id.hashCode(), e.t, text, e.S);
+        post(c, e.id.hashCode(), e.t, text, e.S, e.r);
         st.markFired(e.id + e.s);
     }
 }

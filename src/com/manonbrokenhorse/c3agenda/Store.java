@@ -40,6 +40,10 @@ final class Store {
     static final List<String> HALLS = Arrays.asList("access", "distribute", "fork", "inspect", "modify");
     static final String[] DN = {"", "Sun 27", "Mon 28", "Tue 29", "Wed 30"};
     static final Map<String, String> LOC = new HashMap<>();
+    /** The venue map (c3nav), the one linked on the Congress homepage. */
+    static final String MAP = "https://40c3.c3nav.de/";
+    /** Room name to {c3nav location, where it is}, from assets/rooms.json (made by tools/rooms.py). */
+    private static final Map<String, String[]> ROOMS = new HashMap<>();
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
     private static final DateTimeFormatter ASOF = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.ENGLISH);
 
@@ -70,6 +74,11 @@ final class Store {
         return inst;
     }
 
+    /** For the tests: the next get() reads everything from the phone again. */
+    static synchronized void reset() {
+        inst = null;
+    }
+
     private Store(Context c) {
         ctx = c;
         sp = c.getSharedPreferences("c3", Context.MODE_PRIVATE);
@@ -84,6 +93,20 @@ final class Store {
             sp.edit().putStringSet("stars", new HashSet<>(stars)).putInt("picks", 3).apply();
         }
         fired = new HashSet<>(sp.getStringSet("fired", new HashSet<>()));
+        try (InputStream in = c.getAssets().open("rooms.json")) {
+            JSONObject j = new JSONObject(read(in));
+            Map<String, String[]> m = new HashMap<>();
+            for (java.util.Iterator<String> it = j.keys(); it.hasNext(); ) {
+                String k = it.next();
+                JSONArray a = j.optJSONArray(k);
+                if (a != null && a.optString(0).matches("[a-z0-9][a-z0-9:_-]*")) m.put(k, new String[]{a.optString(0), a.optString(1)});
+            }
+            synchronized (ROOMS) {
+                ROOMS.clear();
+                ROOMS.putAll(m);
+            }
+        } catch (Exception ignored) {
+        }
         boolean ok = false;
         File f = file();
         String saved = sp.getString("asof", null);
@@ -215,8 +238,33 @@ final class Store {
         return m < 60 ? m + " min" : (m / 60) + " h" + (m % 60 != 0 ? " " + (m % 60) : "");
     }
 
+    /** Hall and floor of a room: from the venue map, else from the Fahrplan, else null. */
+    static String place(String room) {
+        String[] m;
+        synchronized (ROOMS) {
+            m = ROOMS.get(room);
+        }
+        return m != null && !m[1].isEmpty() ? m[1] : LOC.get(room);
+    }
+
+    /** True when the venue map knows the room, so that mapUrl() points at it. */
+    static boolean onMap(String room) {
+        synchronized (ROOMS) {
+            return ROOMS.containsKey(room);
+        }
+    }
+
+    /** The room on the venue map; the map's start page for a room it does not know. */
+    static String mapUrl(String room) {
+        String[] m;
+        synchronized (ROOMS) {
+            m = ROOMS.get(room);
+        }
+        return m == null ? MAP : MAP + "l/" + m[0] + "/";
+    }
+
     static String where(Ev e) {
-        String l = LOC.get(e.r);
+        String l = place(e.r);
         return l == null ? e.r : e.r + " (" + l + ")";
     }
 }

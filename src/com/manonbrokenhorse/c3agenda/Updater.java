@@ -64,18 +64,22 @@ final class Updater {
             if (h.getResponseCode() != 200) throw new Exception("HTTP " + h.getResponseCode());
             if (h.getContentLengthLong() > MAX) throw new Exception("too large");
             try (InputStream in = h.getInputStream()) {
-                // Stop reading at the cap: a server that sends no length must not fill the memory.
-                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
-                byte[] b = new byte[65536];
-                for (int n; (n = in.read(b)) > 0; ) {
-                    o.write(b, 0, n);
-                    if (o.size() > MAX) throw new Exception("too large");
-                }
-                return new String(o.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                return readCapped(in, MAX);
             }
         } finally {
             h.disconnect();
         }
+    }
+
+    /** Reads at most max bytes: a server that sends no length must not fill the memory. */
+    static String readCapped(InputStream in, int max) throws Exception {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        byte[] b = new byte[65536];
+        for (int n; (n = in.read(b)) > 0; ) {
+            o.write(b, 0, n);
+            if (o.size() > max) throw new Exception("too large");
+        }
+        return new String(o.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
     }
 
     private static String lang(String l) {
@@ -93,13 +97,15 @@ final class Updater {
         JSONArray days = sch.getJSONObject("conference").getJSONArray("days");
         JSONArray out = new JSONArray();
         for (int n = 0; n < days.length(); n++) {
-            JSONObject dy = days.getJSONObject(n);
-            JSONObject rooms = dy.getJSONObject("rooms");
+            JSONObject dy = days.optJSONObject(n);
+            JSONObject rooms = dy == null ? null : dy.optJSONObject("rooms");
+            if (rooms == null) continue;
             for (Iterator<String> it = rooms.keys(); it.hasNext(); ) {
                 String r = it.next();
-                JSONArray l = rooms.getJSONArray(r);
-                for (int i = 0; i < l.length(); i++) {
-                    JSONObject e = l.getJSONObject(i);
+                JSONArray l = rooms.optJSONArray(r);
+                for (int i = 0; l != null && i < l.length(); i++) {
+                    JSONObject e = l.optJSONObject(i);
+                    if (e == null) continue;
                     String url = str(e, "url");
                     String[] seg = url.replaceAll("/+$", "").split("/");
                     String id = seg.length > 0 && !seg[seg.length - 1].isEmpty() ? seg[seg.length - 1] : str(e, "guid");
@@ -107,9 +113,16 @@ final class Updater {
                     long S = Store.millis(date);
                     String[] p = str(e, "duration").split(":");
                     if (S == 0 || p.length < 2 || id.isEmpty()) continue;
-                    long min = p.length > 2
-                            ? Long.parseLong(p[0]) * 1440 + Long.parseLong(p[1]) * 60 + Long.parseLong(p[2])
-                            : Long.parseLong(p[0]) * 60 + Long.parseLong(p[1]);
+                    long min;
+                    try {
+                        min = p.length > 2
+                                ? Long.parseLong(p[0]) * 1440 + Long.parseLong(p[1]) * 60 + Long.parseLong(p[2])
+                                : Long.parseLong(p[0]) * 60 + Long.parseLong(p[1]);
+                    } catch (NumberFormatException x) {
+                        // One broken entry must not stop the whole update.
+                        continue;
+                    }
+                    if (min <= 0 || min > 4 * 1440) continue;
                     String a = str(e, "abstract");
                     if (a.isEmpty()) a = str(e, "description");
                     a = a.replaceAll("[*_#`>]+", "").replaceAll("\\s+", " ").trim();
@@ -159,7 +172,8 @@ final class Updater {
         st.adopt(out, asof);
         for (Ev b : before) {
             Ev x = st.by.get(b.id);
-            if (x != null && (x.S != b.S || !x.r.equals(b.r)))
+            if (x == null) res.moved.add(b.t + " (no longer in the schedule)");
+            else if (x.S != b.S || !x.r.equals(b.r))
                 res.moved.add(x.t + " (now " + Store.DN[Math.max(0, Math.min(4, x.d))] + " " + Store.hm(x.S) + ", " + x.r + ")");
         }
         res.count = st.ev.size();
