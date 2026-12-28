@@ -5,7 +5,7 @@ browse the Fahrplan, star sessions, and get a notification before each starred s
 
 Unofficial. Not made by or affiliated with the CCC. Written in a hotel room on Day 0; expect rough edges.
 
-<img src="screenshot.png" alt="The schedule for Day 1 in the app, with two sessions starred" width="300">
+<img src="screenshot.png" alt="The schedule for Day 2 in the app, filtered to the main halls, with one session opened to show its map link" width="300">
 
 ## Install
 
